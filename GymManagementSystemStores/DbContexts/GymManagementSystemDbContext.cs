@@ -9,7 +9,10 @@ namespace GymManagementSystemStores.DbContexts
         {
 
         }
+        public GymManagementSystemDbContext()
+        {
 
+        }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             
