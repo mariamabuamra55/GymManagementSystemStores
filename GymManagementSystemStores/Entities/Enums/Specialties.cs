@@ -6,5 +6,6 @@
         Yoga, 
         Boxing,
         CrossFit
+
     }
 }
