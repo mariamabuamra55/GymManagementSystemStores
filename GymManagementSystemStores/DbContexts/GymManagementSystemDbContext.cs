@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using GymManagementSystemStores.Entities;
+using System.Reflection;
 namespace GymManagementSystemStores.DbContexts
 {
     public class GymManagementSystemDbContext : DbContext   
@@ -7,6 +8,17 @@ namespace GymManagementSystemStores.DbContexts
         public GymManagementSystemDbContext(DbContextOptions<GymManagementSystemDbContext> options) : base(options)
         {
 
+        }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            
+            optionsBuilder.UseSqlServer("Server=localhost;Database=GymManagementSystemDb;Trusted_Connection=True;TrustServerCertificate=true;");
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
         public DbSet<Trainer> Trainers { get; set; } = default!;
         public DbSet<Member> Members { get; set; } = default!;
