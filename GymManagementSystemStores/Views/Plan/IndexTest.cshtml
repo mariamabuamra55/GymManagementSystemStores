@@ -1,0 +1,36 @@
+﻿@using GymManagementSystemStores.Entities
+@model IEnumerable<Plan>
+@{
+    string pageTitle = "RouteAcademy";
+    int age = 25;
+    List<int> Numbers =  [ 1, 2, 3, 4, 5 ];
+
+    /*
+     Multiple
+     line 
+     comment
+     // @Model.ID
+    */
+}
+<!DocType html>
+<header>
+    <h1>@pageTitle</h1>
+ 
+   
+<Body>
+        <h1>Welcome to @pageTitle</h1>
+        <h2>@age</h2>
+        <ul>
+            @foreach (var number in Numbers)
+            {
+                <li>@number</li>
+            }
+        </ul>
+
+        <environment include="Development">
+            <h3>Development Environment</h3>
+        </environment>
+
+        
+</Body>
+</!DocType>
