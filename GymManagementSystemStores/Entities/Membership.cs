@@ -1,4 +1,6 @@
-﻿namespace GymManagementSystemStores.Entities
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace GymManagementSystemStores.Entities
 {
     public class Membership : BaseEntity
     {
@@ -8,5 +10,8 @@
         public Plan Plan { get; set; } = default!;
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
+
+        [NotMapped]
+        public string status => (StartDate > DateTime.Now) ? "Upcoming" : EndDate >DateTime.Now ? "Active" : "Expired";
     }
 }
