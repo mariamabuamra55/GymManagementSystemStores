@@ -1,9 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using GymManagementSystemStores.DbContexts;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystemStores.Controllers
 {
     public class PlanController : Controller
     {
+        private GymManagementSystemDbContext dbcontext=new GymManagementSystemDbContext();
+        public async Task<IActionResult> Index()
+        {
+            var plans = await dbcontext.Plans.ToListAsync();
+            return View(plans);
+        }
         public IActionResult IndexTest()
         {
             //Views/Plan/IndexTest.cshtml
