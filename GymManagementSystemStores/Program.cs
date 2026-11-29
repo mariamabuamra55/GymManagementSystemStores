@@ -18,8 +18,16 @@ namespace GymManagementSystemStores
             // builder.Services.AddScoped<PlanRepository>();//object of plan repository class will be created by DI and inject to any controller when any route to this controller
             // builder.Services.AddScoped<IPlanRepository>();//object of iplan repository class will be created by DI and inject to any controller when any route to this controller
             //private PlanRepository planRepository=new PlanRepository(); 
-            builder.Services.AddScoped<IPlanRepository,PlanRepository>(); 
-            builder.Services.AddDbContext<GymManagementSystemDbContext>();
+            builder.Services.AddScoped<IPlanRepository,PlanRepository>();
+
+            //before remove OnConfiguring in GymManagementSystemDbContext.cs ConnectionStrings IN DbContext class
+            // builder.Services.AddDbContext<GymManagementSystemDbContext>();
+            //After remove OnConfiguring in GymManagementSystemDbContext.cs ConnectionStrings IN APPSETTINGS.Development.json file
+            builder.Services.AddDbContext<GymManagementSystemDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
 
             var app = builder.Build();
 

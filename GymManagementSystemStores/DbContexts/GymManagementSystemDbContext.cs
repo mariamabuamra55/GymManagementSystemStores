@@ -5,19 +5,23 @@ namespace GymManagementSystemStores.DbContexts
 {
     public class GymManagementSystemDbContext : DbContext   
     {
-        public GymManagementSystemDbContext(DbContextOptions<GymManagementSystemDbContext> options) : base(options)
+       
+        public GymManagementSystemDbContext(DbContextOptions options) : base(options)
         {
 
         }
-        public GymManagementSystemDbContext()
-        {
 
-        }
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            
-            optionsBuilder.UseSqlServer("Server=localhost;Database=GymManagementSystemDb;Trusted_Connection=True;TrustServerCertificate=true;");
-        }
+        #region ConnectionStrings IN appsettings.Development Remove OnConfiguring
+        //public GymManagementSystemDbContext(DbContextOptions<GymManagementSystemDbContext> options) : base(options)
+        //{
+
+        //}
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+
+        //    optionsBuilder.UseSqlServer("Server=localhost;Database=GymManagementSystemDb;Trusted_Connection=True;TrustServerCertificate=true;");
+        //} 
+        #endregion
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
