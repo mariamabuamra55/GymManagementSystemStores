@@ -23,6 +23,7 @@ namespace GymManagementSystemStores
             //before remove OnConfiguring in GymManagementSystemDbContext.cs ConnectionStrings IN DbContext class
             // builder.Services.AddDbContext<GymManagementSystemDbContext>();
             //After remove OnConfiguring in GymManagementSystemDbContext.cs ConnectionStrings IN APPSETTINGS.Development.json file
+
             builder.Services.AddDbContext<GymManagementSystemDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
