@@ -44,6 +44,7 @@ namespace GymManagementSystemStores.Controllers
         #endregion
         #endregion
 
+        //create object automatically by DI and assign to interface reference variable
         public PlanController( IPlanRepository planRepository) //ctrl . create and assign field to constructor parameter
         {
 

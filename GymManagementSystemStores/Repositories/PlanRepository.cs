@@ -7,10 +7,22 @@ namespace GymManagementSystemStores.Reposities
 {
     public class PlanRepository : IPlanRepository
     {
-        private GymManagementSystemDbContext dbcontext=new GymManagementSystemDbContext();
+        #region create object of dbcontext manually without using DI
+        //create object of dbcontext class to access database tables manually without using DI
+        // private GymManagementSystemDbContext dbcontext = new GymManagementSystemDbContext(); 
+        #endregion
+
+        #region create object of dbcontext automatically by using DI
+        private readonly GymManagementSystemDbContext _dbcontext;
+
+        public PlanRepository(GymManagementSystemDbContext dbcontext)
+        {
+            _dbcontext = dbcontext;
+        }
+        #endregion
         public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken Ct = default)
         {
-           var plans = await dbcontext.Plans.AsNoTracking().ToListAsync(Ct);
+           var plans = await _dbcontext.Plans.AsNoTracking().ToListAsync(Ct);
            return plans;
         }
     }
