@@ -25,5 +25,15 @@ namespace GymManagementSystemStores.Reposities
            var plans = await _dbcontext.Plans.AsNoTracking().ToListAsync(Ct);
            return plans;
         }
+
+        public async Task<Plan> GetPlanByIdAsync(int id, CancellationToken ct = default)
+        {
+            //search id and ct 
+            //var plan = await _dbcontext.Plans.AsNoTracking().FirstAsync(p => p.Id == id, ct);
+            // old way to search by id 
+            //var plan = await _dbcontext.Plans.AsNoTracking().FirstAsync(new object[] { id }, ct);
+            var plan = await _dbcontext.Plans.FindAsync([id], ct);
+            return plan;
+        }
     }
 }

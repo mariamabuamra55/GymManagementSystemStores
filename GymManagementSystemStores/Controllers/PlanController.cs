@@ -10,6 +10,7 @@ namespace GymManagementSystemStores.Controllers
     public class PlanController :Controller
     {
         private readonly IPlanRepository _planRepository;
+        private readonly IMemberShipRepository _memberShipRepository;
         #region old ways before DI
         #region Drop s in solid
         //private GymManagementSystemDbContext dbcontext = new GymManagementSystemDbContext();
@@ -45,11 +46,13 @@ namespace GymManagementSystemStores.Controllers
         #endregion
 
         //create object automatically by DI and assign to interface reference variable
-        public PlanController( IPlanRepository planRepository) //ctrl . create and assign field to constructor parameter
+        public PlanController( IPlanRepository planRepository,IMemberShipRepository memberShipRepository) //ctrl . create and assign field to constructor parameter
         {
 
             _planRepository = planRepository;
+            _memberShipRepository = memberShipRepository;
         }
+        
         #region After make Repository solve s only in solid 
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
@@ -60,8 +63,29 @@ namespace GymManagementSystemStores.Controllers
         }
         #endregion
 
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
+        {
+            var plan = await _planRepository.GetPlanByIdAsync(id, ct);
+
+            //plan null =>No edit or plan isinActive =>No edit
+            if (plan is null || !plan.IsActive)
+            {
+                return RedirectToAction(nameof(Index));
+            }
 
 
+            // retrive membership has plan id from membership Cheack EndDate > DateTime.Now
+            var isActiveMembership = await _memberShipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
+
+            if (isActiveMembership)
+            {
+                //plan has active membership =>No edit
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(plan);
+        }
 
 
     }

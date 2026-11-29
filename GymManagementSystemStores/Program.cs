@@ -1,8 +1,9 @@
+using GymManagementSystemStores.DbContexts;
 using GymManagementSystemStores.Reposities;
+using GymManagementSystemStores.Repositories;
 using GymManagementSystemStores.RepositoriesContract;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using GymManagementSystemStores.DbContexts;
 namespace GymManagementSystemStores
 {
     public class Program
@@ -19,7 +20,7 @@ namespace GymManagementSystemStores
             // builder.Services.AddScoped<IPlanRepository>();//object of iplan repository class will be created by DI and inject to any controller when any route to this controller
             //private PlanRepository planRepository=new PlanRepository(); 
             builder.Services.AddScoped<IPlanRepository,PlanRepository>();
-
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             //before remove OnConfiguring in GymManagementSystemDbContext.cs ConnectionStrings IN DbContext class
             // builder.Services.AddDbContext<GymManagementSystemDbContext>();
             //After remove OnConfiguring in GymManagementSystemDbContext.cs ConnectionStrings IN APPSETTINGS.Development.json file
