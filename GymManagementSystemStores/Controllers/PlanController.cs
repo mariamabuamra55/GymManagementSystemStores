@@ -71,6 +71,7 @@ namespace GymManagementSystemStores.Controllers
             //plan null =>No edit or plan isinActive =>No edit
             if (plan is null || !plan.IsActive)
             {
+                TempData["ErrorMessage"] = "This plan cannot be updated because it is either inactive or not found.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -81,6 +82,7 @@ namespace GymManagementSystemStores.Controllers
             if (isActiveMembership)
             {
                 //plan has active membership =>No edit
+                TempData["ErrorMessage"] = "This plan cannot be edited while it has active or upcoming memberships.";
                 return RedirectToAction(nameof(Index));
             }
 
