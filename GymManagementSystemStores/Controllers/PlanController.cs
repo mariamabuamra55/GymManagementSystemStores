@@ -1,11 +1,13 @@
 ﻿using GymManagementSystemStores.DbContexts;
+using GymManagementSystemStores.Entities;
+using GymManagementSystemStores.Reposities;
+using GymManagementSystemStores.RepositoriesContract;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using GymManagementSystemStores.Reposities;
 
 namespace GymManagementSystemStores.Controllers
 {
-    public class PlanController : Controller
+    public class PlanController :Controller
     {
         #region Drop s in solid
         //private GymManagementSystemDbContext dbcontext = new GymManagementSystemDbContext();
@@ -28,9 +30,17 @@ namespace GymManagementSystemStores.Controllers
 
         //} 
         #endregion
-        #region After make Repository
 
-        private PlanRepository planRepository=new PlanRepository();
+        #region Drop to D in solid use low level module in high level module
+        //private PlanRepository planRepository=new PlanRepository(); 
+
+        #endregion
+
+        #region solve D in Solid and S and L AND O use interface in high level module and low level module
+        private IPlanRepository planRepository = new PlanRepository();
+        #endregion
+
+        #region After make Repository solve s only in solid 
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
 
@@ -39,6 +49,9 @@ namespace GymManagementSystemStores.Controllers
             return View(plans);
         }
         #endregion
+
+
+
 
 
     }
