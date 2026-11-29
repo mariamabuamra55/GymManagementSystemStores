@@ -9,6 +9,8 @@ namespace GymManagementSystemStores.Controllers
 {
     public class PlanController :Controller
     {
+        private readonly IPlanRepository _planRepository;
+        #region old ways before DI
         #region Drop s in solid
         //private GymManagementSystemDbContext dbcontext = new GymManagementSystemDbContext();
         //public async Task<IActionResult> Index()
@@ -37,15 +39,22 @@ namespace GymManagementSystemStores.Controllers
         #endregion
 
         #region solve D in Solid and S and L AND O use interface in high level module and low level module
-        private IPlanRepository planRepository = new PlanRepository();
+        // manually create object of repository class and assign to interface reference variable
+        //  private IPlanRepository planRepository = new PlanRepository();
+        #endregion
         #endregion
 
+        public PlanController( IPlanRepository planRepository) //ctrl . create and assign field to constructor parameter
+        {
+
+            _planRepository = planRepository;
+        }
         #region After make Repository solve s only in solid 
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
 
             /* Use repositary to get data from database insted of using dbcontext directly*/
-            var plans = await planRepository.GetAllPlansAsync(ct);
+            var plans = await _planRepository.GetAllPlansAsync(ct);
             return View(plans);
         }
         #endregion

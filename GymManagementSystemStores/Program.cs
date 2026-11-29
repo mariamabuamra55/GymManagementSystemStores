@@ -1,3 +1,6 @@
+using GymManagementSystemStores.Reposities;
+using GymManagementSystemStores.RepositoriesContract;
+
 namespace GymManagementSystemStores
 {
     public class Program
@@ -7,7 +10,16 @@ namespace GymManagementSystemStores
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews();//DI Let CLR TO Inject object from any controller  when any route to this controller 
+
+            //service registration for plan repository
+            // builder.Services.AddScoped<PlanRepository>();//object of plan repository class will be created by DI and inject to any controller when any route to this controller
+            // builder.Services.AddScoped<IPlanRepository>();//object of iplan repository class will be created by DI and inject to any controller when any route to this controller
+            //private PlanRepository planRepository=new PlanRepository(); 
+            builder.Services.AddScoped<IPlanRepository,PlanRepository>(); 
+
+
+
 
             var app = builder.Build();
 
