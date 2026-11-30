@@ -4,6 +4,7 @@ using GymManagementSystemStores.Reposities;
 using GymManagementSystemStores.RepositoriesContract;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Numerics;
 
 namespace GymManagementSystemStores.Controllers
 {
@@ -89,6 +90,49 @@ namespace GymManagementSystemStores.Controllers
             return View(plan);
         }
 
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, Plan Updatedplan, CancellationToken ct = default)
+        {
+            #region Bussiness Rules
+
+            var plan = await _planRepository.GetPlanByIdAsync(id, ct);
+            //plan null =>No edit or plan isinActive =>No edit
+            if (plan is null || !plan.IsActive)
+            {
+                TempData["ErrorMessage"] = "This plan cannot be updated because it is either inactive or not found.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            // retrive membership has plan id from membership Cheack EndDate > DateTime.Now
+            var isActiveMembership = await _memberShipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
+
+            if (isActiveMembership)
+            {
+                //plan has active membership =>No edit
+                TempData["ErrorMessage"] = "This plan cannot be edited while it has active or upcoming memberships.";
+                return RedirectToAction(nameof(Index));
+            } 
+
+            plan.Price = Updatedplan.Price;
+            plan.Description = Updatedplan.Description;
+            plan.DurationDays = Updatedplan.DurationDays;
+
+            plan.UpdatedAt = DateTime.Now;
+
+            var result = await _planRepository.UpdateAsync(ct) > 0;
+            if (result)
+            {
+                TempData["SuccessMessage"] = "plan updated succesfully";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                return View(Updatedplan);
+            }
+            #endregion
+
+        }
 
     }
 }

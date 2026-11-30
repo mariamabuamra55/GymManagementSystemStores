@@ -5,7 +5,7 @@
 @{
     ViewData["Title"] = "Plans page";
 }
-@if (TempData["ErrorMessage"] is not null)
+@if (TempData["ErrorMessage"] is not null || TempData["SuccessMessage"] is not null)
 {
     <div class="toasts" role="status" aria-live="polite">
 

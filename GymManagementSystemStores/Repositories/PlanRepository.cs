@@ -2,6 +2,7 @@
 using GymManagementSystemStores.Entities;
 using Microsoft.EntityFrameworkCore;
 using GymManagementSystemStores.RepositoriesContract;
+using System.Linq.Expressions;
 
 namespace GymManagementSystemStores.Reposities
 {
@@ -34,6 +35,20 @@ namespace GymManagementSystemStores.Reposities
             //var plan = await _dbcontext.Plans.AsNoTracking().FirstAsync(new object[] { id }, ct);
             var plan = await _dbcontext.Plans.FindAsync([id], ct);
             return plan;
+        }
+
+        public async Task<int> UpdateAsync(Plan plan ,CancellationToken ct=default)
+        {
+            try
+            {
+                return await _dbcontext.SaveChangesAsync(ct) ;
+            }
+            catch(DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+
         }
     }
 }
