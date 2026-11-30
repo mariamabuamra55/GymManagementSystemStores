@@ -2,6 +2,7 @@
 using GymManagementSystemStores.Entities;
 using GymManagementSystemStores.Reposities;
 using GymManagementSystemStores.RepositoriesContract;
+using GymManagementSystemStores.ViewModels.PlanViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Numerics;
@@ -60,7 +61,17 @@ namespace GymManagementSystemStores.Controllers
 
             /* Use repositary to get data from database insted of using dbcontext directly*/
             var plans = await _planRepository.GetAllPlansAsync(ct);
-            return View(plans);
+            var planViewModels = plans.Select(p => new PlanViewModel()
+            {
+                Id = p.Id,
+                Name = p.Name,
+                DurationDays = p.DurationDays,
+                Price=p.Price,
+                Description=p.Description,
+                IsActive = p.IsActive
+            });
+
+            return View(planViewModels);
         }
         #endregion
 
@@ -68,7 +79,7 @@ namespace GymManagementSystemStores.Controllers
         public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
         {
             var plan = await _planRepository.GetPlanByIdAsync(id, ct);
-
+            
             //plan null =>No edit or plan isinActive =>No edit
             if (plan is null || !plan.IsActive)
             {
@@ -86,13 +97,20 @@ namespace GymManagementSystemStores.Controllers
                 TempData["ErrorMessage"] = "This plan cannot be edited while it has active or upcoming memberships.";
                 return RedirectToAction(nameof(Index));
             }
-
-            return View(plan);
+            var planToUpdate = new UpdatePlanViewModel()
+            {
+                PlanName = plan.Name,
+                Description = plan.Description,
+                DurationDays = plan.DurationDays,
+                Price = plan.Price,
+            };
+           
+            return View(planToUpdate);
         }
 
 
         [HttpPost]
-        public async Task<IActionResult> Edit(int id, Plan Updatedplan, CancellationToken ct = default)
+        public async Task<IActionResult> Edit(int id, UpdatePlanViewModel Updatedplan, CancellationToken ct = default)
         {
             #region Modele validation
 

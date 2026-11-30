@@ -1,4 +1,4 @@
-﻿@model GymManagementSystemStores.Entities.Plan
+﻿@model GymManagementSystemStores.ViewModels.PlanViewModels.UpdatePlanViewModel;
 @{
     ViewData["Title"] = "Edit plan";
 }
@@ -14,8 +14,8 @@
     <div class="form-section">
         <div class="form-grid">
             <div class="field full">
-                <label asp-for="Name"></label>
-                <input asp-for="Name" class="input-r" readonly />
+                <label asp-for="PlanName"></label>
+                <input asp-for="PlanName" class="input-r" readonly />
                 <div class="field-hint">Plan names can't be changed.</div>
             </div>
             <div class="field">
