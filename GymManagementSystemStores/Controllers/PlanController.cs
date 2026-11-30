@@ -94,6 +94,14 @@ namespace GymManagementSystemStores.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(int id, Plan Updatedplan, CancellationToken ct = default)
         {
+            #region Modele validation
+
+            if (!ModelState.IsValid)
+            {
+                return View(Updatedplan);
+            }
+
+            #endregion
             #region Bussiness Rules
 
             var plan = await _planRepository.GetPlanByIdAsync(id, ct);
@@ -131,11 +139,10 @@ namespace GymManagementSystemStores.Controllers
             }
             else
             {
+                ModelState.AddModelError("","plan cannot be updated succesfully"); //custom global error
                 return View(Updatedplan);
             }
-            #region Modele validation
-
-            #endregion
+            
         }
 
     }
