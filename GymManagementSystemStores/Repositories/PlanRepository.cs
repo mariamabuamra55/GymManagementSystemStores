@@ -37,7 +37,7 @@ namespace GymManagementSystemStores.Reposities
             return plan;
         }
 
-        public async Task<int> UpdateAsync(Plan plan ,CancellationToken ct=default)
+        public async Task<int> UpdateAsync(CancellationToken ct=default)
         {
             try
             {
