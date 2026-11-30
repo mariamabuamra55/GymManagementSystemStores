@@ -120,6 +120,9 @@ namespace GymManagementSystemStores.Controllers
 
             plan.UpdatedAt = DateTime.Now;
 
+
+            #endregion
+
             var result = await _planRepository.UpdateAsync(ct) > 0;
             if (result)
             {
@@ -130,8 +133,9 @@ namespace GymManagementSystemStores.Controllers
             {
                 return View(Updatedplan);
             }
-            #endregion
+            #region Modele validation
 
+            #endregion
         }
 
     }
