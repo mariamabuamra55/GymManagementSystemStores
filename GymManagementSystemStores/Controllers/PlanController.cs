@@ -76,7 +76,7 @@ namespace GymManagementSystemStores.Controllers
             return View(planToUpdate);
         }
 
-
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public async Task<IActionResult> Edit(int id, UpdatePlanViewModel Updatedplan, CancellationToken ct = default)
         {
@@ -103,6 +103,24 @@ namespace GymManagementSystemStores.Controllers
             }
             
         }
+
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public async Task<IActionResult> ToggleStatus(int id, CancellationToken ct = default)
+        {
+            var result = await _planServies.ToggleActivationAsync(id, ct);
+            if(result)
+            {
+                TempData["SuccessMessage"] = "plan status updated succesfully";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "plan status cannot be updated succesfully";
+            }
+           
+            return RedirectToAction(nameof(Index));
+        }
+
 
     }
 }

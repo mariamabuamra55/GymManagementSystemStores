@@ -1,6 +1,7 @@
 ﻿using GymManagementSystemStores.RepositoriesContract;
 using GymManagementSystemStores.Servies.Contract;
 using GymManagementSystemStores.Repositories;
+using GymManagementSystemStores.Entities;
 using GymManagementSystemStores.ViewModels.PlanViewModels;
 using System.Drawing.Text;
 namespace GymManagementSystemStores.Servies
@@ -69,6 +70,7 @@ namespace GymManagementSystemStores.Servies
             return planToUpdate;
         }
 
+     
         public async Task<bool> UpdatePlan(int id, UpdatePlanViewModel Updatedplan, CancellationToken ct = default)
         {
             #region Bussiness Rules
@@ -106,8 +108,22 @@ namespace GymManagementSystemStores.Servies
 
             #endregion
 
-            #region private method
-            private async Task<bool> HasCurrentActiveMemberShipAsync(int Planid, CancellationToken ct = default)
+        public async Task<bool> ToggleActivationAsync(int planId, CancellationToken ct = default)
+        {
+            var plan = await _planRepository.GetPlanByIdAsync(planId, ct);
+            if (plan is null || (plan.IsActive && await HasCurrentActiveMemberShipAsync(planId, ct)))
+            {
+                return false;
+            }
+
+            plan.IsActive = !plan.IsActive;
+            plan.UpdatedAt = DateTime.Now;
+           
+            return await _planRepository.UpdateAsync(ct) > 0;
+        }
+
+        #region private method
+        private async Task<bool> HasCurrentActiveMemberShipAsync(int Planid, CancellationToken ct = default)
        
             {
                 var isActiveMembership = await _memberShipRepository.AnyAsync(m => m.PlanId == Planid && m.EndDate > DateTime.Now, ct);
