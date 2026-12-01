@@ -2,7 +2,8 @@ using GymManagementSystemStores.DbContexts;
 using GymManagementSystemStores.Reposities;
 using GymManagementSystemStores.Repositories;
 using GymManagementSystemStores.RepositoriesContract;
-using Microsoft.AspNetCore.Mvc;
+using GymManagementSystemStores.Servies;
+using GymManagementSystemStores.Servies.Contract;
 using Microsoft.EntityFrameworkCore;
 namespace GymManagementSystemStores
 {
@@ -29,7 +30,7 @@ namespace GymManagementSystemStores
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
-
+            builder.Services.AddScoped<IPlanServies, PlanServies>();
 
             var app = builder.Build();
 

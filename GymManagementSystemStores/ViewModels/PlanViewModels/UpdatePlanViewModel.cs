@@ -4,6 +4,8 @@ namespace GymManagementSystemStores.ViewModels.PlanViewModels
 {
     public class UpdatePlanViewModel
     {
+        public int Id { get; set; } 
+
         [Display(Name = "Plan")]
         public string PlanName { get; set; } = default!;
 
