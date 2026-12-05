@@ -47,4 +47,15 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+@section validationScripts 
+{
+  @*   <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script> *@
 
+    //by default in _validationScripts.cshtml, jquery.validate.unobtrusive.min.js is loaded
+    // so we don't need to load it again here, but i call partial view _ValidationScripts.cshtml to load jquery.validate.min.js only
+
+    <partial name="_ValidationScripts" />
+}
+
+    
