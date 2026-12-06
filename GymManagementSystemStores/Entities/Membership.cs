@@ -12,6 +12,6 @@ namespace GymManagementSystemStores.Entities
         public DateTime EndDate { get; set; }
 
         [NotMapped]
-        public string status => (StartDate > DateTime.Now) ? "Upcoming" : EndDate >DateTime.Now ? "Active" : "Expired";
+        public string Status => (StartDate > DateTime.UtcNow) ? "Upcoming" : EndDate >DateTime.UtcNow ? "Active" : "Expired";
     }
 }

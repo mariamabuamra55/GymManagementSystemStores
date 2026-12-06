@@ -11,7 +11,7 @@ namespace GymManagementSystemStores.Configurations
 
             builder.Property(m => m.CreatedAt).HasDefaultValueSql("GETDATE()");
 
-            builder.Ignore(m => m.status);
+            builder.Ignore(m => m.Status);
 
             builder.HasOne(m => m.Member)
                 .WithMany(m => m.Memberships)
