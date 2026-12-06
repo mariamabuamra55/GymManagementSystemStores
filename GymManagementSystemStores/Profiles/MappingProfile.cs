@@ -4,6 +4,9 @@ using GymManagementSystemStores.Models;
 using GymManagementSystemStores.ViewModels;
 using GymManagementSystemStores.ViewModels.MemberViewModel;
 using GymManagementSystemStores.Entities;
+using Microsoft.EntityFrameworkCore;
+
+
 namespace GymManagementSystemStores.Profiles
 {
     public class MappingProfile : Profile
@@ -12,14 +15,25 @@ namespace GymManagementSystemStores.Profiles
         {
             //here we can define our mapping configuration rules how to map
             //Basic mapping between Member and MemberViewModel valuse in source and destination properties should be same
-            CreateMap<Member, MemberViewModel>().ReverseMap()
+            CreateMap<Member, MemberViewModel>()
            .ForMember(dest => dest.Gender, 
             options => options.MapFrom(src => src.Gender.ToString()));//by default automapper will not map enum to string simple property
 
-            // CreateMap<Member, MemberDetailsViewModel>().ReverseMap();
-
-
-
+            //CreateMap<Member, MemberDetailsViewModel>()
+            //    .ForMember(dest => dest.DateOfBirth, options => options.MapFrom(src => src.DateOfBirth.ToShortDateString()))
+            //    .ForMember(dest => dest.Address, options => options.MapFrom(src => $"{src.Address.buildingNumber}-{src.Address.street}-{src.Address.city}"))
+            //    .ForMember(dest => dest.PlanName, options => options.MapFrom(src => src.Memberships.Select(ms => ms.Plan.Name).FirstOrDefault()))
+            //    .ForMember(dest => dest.MembershipStatus, options => options.MapFrom(src => src.Memberships.Select(ms => ms.Status).FirstOrDefault()))
+            //    .ForMember(dest => dest.MembershipStartDate, options => options.MapFrom(src => src.Memberships.Select(ms => ms.StartDate.ToShortDateString()).FirstOrDefault()))
+            //    .ForMember(dest => dest.MembershipEndDate, options => options.MapFrom(src => src.Memberships.Select(ms => ms.EndDate.ToShortDateString()).FirstOrDefault()));
+            CreateMap<Member, MemberDetailsViewModel>()
+                  .ForMember(dest => dest.Gender, options => options.MapFrom(src => src.Gender.ToString()))
+                  .ForMember(dest => dest.DateOfBirth, options => options.MapFrom(src => src.DateOfBirth.ToShortDateString()))
+                  .ForMember(dest => dest.Address, options => options.MapFrom(src => $"{src.Address.buildingNumber}-{src.Address.street}-{src.Address.city}"))
+                  .ForMember(dest => dest.PlanName, options => options.MapFrom(src => src.Memberships.Select(ms => ms.Plan.Name).FirstOrDefault()))
+                  .ForMember(dest => dest.MembershipStartDate, options => options.MapFrom(src => src.Memberships.Any() ? src.Memberships.First().StartDate.ToShortDateString() : null))
+                  .ForMember(dest => dest.MembershipEndDate, options => options.MapFrom(src => src.Memberships.Any() ? src.Memberships.First().EndDate.ToShortDateString() : null))
+                  .ForMember(dest => dest.MembershipStatus, options => options.MapFrom(src => src.Memberships.Any() ? src.Memberships.First().Status.ToString() : null));
         }
     }
 }

@@ -1,9 +1,10 @@
-﻿using GymManagementSystemStores.ViewModels.MemberViewModel;
-using GymManagementSystemStores.Servies.Contract;
-using GymManagementSystemStores.RepositoriesContract;
+﻿using AutoMapper;
+using AutoMapper.Execution;
 using GymManagementSystemStores.Entities;
+using GymManagementSystemStores.RepositoriesContract;
+using GymManagementSystemStores.Servies.Contract;
+using GymManagementSystemStores.ViewModels.MemberViewModel;
 using Microsoft.EntityFrameworkCore;
-using AutoMapper;
 using System.Diagnostics.Tracing;
 
 namespace GymManagementSystemStores.Servies
@@ -41,22 +42,24 @@ namespace GymManagementSystemStores.Servies
             {
                 return null;
             }
-            var currentMembership = member.Memberships.FirstOrDefault();
-            var memberDetailsToReturn = new MemberDetailsViewModel
-            {
-                Id = member.Id,
-                Name = member.Name,
-                Email = member.Email,
-                Phone = member.PhoneNumber,
-                Gender = member.Gender.ToString(),
-                DateOfBirth = member.DateOfBirth.ToShortDateString(),
-                Address = $"{member.Address.buildingNumber}-{member.Address.street}-{member.Address.city}",
-                PlanName = currentMembership?.Plan?.Name,
-                MembershipStatus = currentMembership?.Status,
-                MembershipStartDate = currentMembership?.StartDate.ToShortDateString(),
-                MembershipEndDate = currentMembership?.EndDate.ToShortDateString()
-            };
-            return memberDetailsToReturn;
+            //var currentMembership = member.Memberships.FirstOrDefault();
+            //var memberDetailsToReturn = new MemberDetailsViewModel
+            //{
+            //    Id = member.Id,
+            //    Name = member.Name,
+            //    Email = member.Email,
+            //    Phone = member.PhoneNumber,
+            //    Gender = member.Gender.ToString(),
+            //    DateOfBirth = member.DateOfBirth.ToShortDateString(),
+            //    Address = $"{member.Address.buildingNumber}-{member.Address.street}-{member.Address.city}",
+            //    PlanName = currentMembership?.Plan?.Name,
+            //    MembershipStatus = currentMembership?.Status,
+            //    MembershipStartDate = currentMembership?.StartDate.ToShortDateString(),
+            //    MembershipEndDate = currentMembership?.EndDate.ToShortDateString()
+            //};
+           
+            return _mapper.Map<MemberDetailsViewModel>(member);
+
         }
     }
 
