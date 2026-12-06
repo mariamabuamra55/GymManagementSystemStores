@@ -46,7 +46,7 @@ namespace GymManagementSystemStores.Servies
                 PlanName = currentMembership?.Plan?.Name,
                 MembershipStatus = currentMembership?.Status,
                 MembershipStartDate = currentMembership?.StartDate.ToShortDateString(),
-                MembershiptEndDate = currentMembership?.EndDate.ToShortDateString()
+                MembershipEndDate = currentMembership?.EndDate.ToShortDateString()
             };
             return memberDetailsToReturn;
         }
