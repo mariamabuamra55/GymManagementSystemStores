@@ -35,6 +35,8 @@ namespace GymManagementSystemStores
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddAutoMapper(mapper=>mapper.AddProfile<MappingProfile>());//register automapper in DI container and tell automapper to scan this assembly for mapping profile class
+            //builder.Services.AddAutoMapper(mapper => mapper.AddProfiles<MappingProfile>(),,));
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
