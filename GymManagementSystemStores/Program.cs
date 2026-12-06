@@ -5,6 +5,7 @@ using GymManagementSystemStores.RepositoriesContract;
 using GymManagementSystemStores.Servies;
 using GymManagementSystemStores.Servies.Contract;
 using Microsoft.EntityFrameworkCore;
+using GymManagementSystemStores.Profiles;
 namespace GymManagementSystemStores
 {
     public class Program
@@ -33,6 +34,7 @@ namespace GymManagementSystemStores
             builder.Services.AddScoped<IPlanServies, PlanServies>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(mapper=>mapper.AddProfile<MappingProfile>());//register automapper in DI container and tell automapper to scan this assembly for mapping profile class
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

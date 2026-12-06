@@ -3,28 +3,36 @@ using GymManagementSystemStores.Servies.Contract;
 using GymManagementSystemStores.RepositoriesContract;
 using GymManagementSystemStores.Entities;
 using Microsoft.EntityFrameworkCore;
+using AutoMapper;
+using System.Diagnostics.Tracing;
 
 namespace GymManagementSystemStores.Servies
 {
     public class MemberService : IMemberService
     {
         private readonly IMemberRepository _memberRepository;
-        public MemberService(IMemberRepository memberRepository)
+        private readonly IMapper _mapper;
+        public MemberService(IMemberRepository memberRepository, IMapper mapper)
         {
             _memberRepository = memberRepository;
+            _mapper = mapper;
         }
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
             var members = await _memberRepository.GetAllMembersAsync(ct);
-            return members.Select(m => new MemberViewModel
-            {
-                Id = m.Id,
-                Name = m.Name,
-                Email = m.Email,
-                Phone = m.PhoneNumber,
-                Gender = m.Gender.ToString()
-            });
+            //return members.Select(m => new MemberViewModel
+            //{
+            //    Id = m.Id,
+            //    Name = m.Name,
+            //    Email = m.Email,
+            //    Phone = m.PhoneNumber,
+            //    Gender = m.Gender.ToString()
+            //});
+            //Source and destination 
+            /*_mapper.Map<IEnumerable<Member>,IEnumerable<MemberViewModel>>(members);*/
 
+            var memberViewModels = _mapper.Map<IEnumerable<MemberViewModel>>(members);  // destination
+            return memberViewModels;
         }
         public async Task<MemberDetailsViewModel?> GetMemberDetailsWithPlan(int id,DateTime now, CancellationToken ct = default)
         {
