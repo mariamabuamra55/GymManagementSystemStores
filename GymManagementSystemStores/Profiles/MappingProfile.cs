@@ -13,10 +13,14 @@ namespace GymManagementSystemStores.Profiles
     {
         public MappingProfile()
         {
+            MapMember(); 
+        }
+       private void MapMember()
+        {
             //here we can define our mapping configuration rules how to map
             //Basic mapping between Member and MemberViewModel valuse in source and destination properties should be same
             CreateMap<Member, MemberViewModel>()
-           .ForMember(dest => dest.Gender, 
+           .ForMember(dest => dest.Gender,
             options => options.MapFrom(src => src.Gender.ToString()));//by default automapper will not map enum to string simple property
 
             //CreateMap<Member, MemberDetailsViewModel>()
