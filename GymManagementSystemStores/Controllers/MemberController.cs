@@ -32,5 +32,10 @@ namespace GymManagementSystemStores.Controllers
             return View(memberDetailsToReturn);
         }
 
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
     }
 }
