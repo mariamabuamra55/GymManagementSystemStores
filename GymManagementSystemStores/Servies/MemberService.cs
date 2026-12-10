@@ -1,11 +1,11 @@
 ﻿using AutoMapper;
-using AutoMapper.Execution;
 using GymManagementSystemStores.Entities;
 using GymManagementSystemStores.RepositoriesContract;
 using GymManagementSystemStores.Servies.Contract;
 using GymManagementSystemStores.ViewModels.MemberViewModel;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics.Tracing;
+
 
 namespace GymManagementSystemStores.Servies
 {
@@ -60,6 +60,27 @@ namespace GymManagementSystemStores.Servies
            
             return _mapper.Map<MemberDetailsViewModel>(member);
 
+        }
+
+        public async Task<bool> CreateMemnerAsync(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            //member must be older than 16 years
+            var isOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.UtcNow).AddYears(-16);
+
+            if(!isOldEnough)
+                return false;
+           
+            //email and phone number must be unique
+            if (await _memberRepository.AnyAsync(m => m.Email == model.Email ))
+                return false;       
+
+            if(await _memberRepository.AnyAsync(m => m.PhoneNumber == model.Phone))
+                return false;
+
+            var member = _mapper.Map<Member>(model);
+
+            var result = await _memberRepository.AddAsync(member, ct);
+            return result > 0;
         }
     }
 

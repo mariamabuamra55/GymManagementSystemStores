@@ -23,7 +23,7 @@ namespace GymManagementSystemStores.ViewModels.MemberViewModel
         [Required(ErrorMessage = "Date of birth is required.")]
         [DataType(DataType.Date)]
         [Display(Name = "Date of Birth")]
-        public DateTime DateOfBirth { get; set; }
+        public DateOnly DateOfBirth { get; set; }
 
         [Required(ErrorMessage = "Gender is required.")]
         [EnumDataType(typeof(Gender))]

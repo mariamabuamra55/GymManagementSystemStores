@@ -2,6 +2,7 @@
 using GymManagementSystemStores.Entities;
 using GymManagementSystemStores.RepositoriesContract;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace GymManagementSystemStores.Repositories
 {
@@ -30,5 +31,17 @@ namespace GymManagementSystemStores.Repositories
                 .ThenInclude(ms => ms.Plan)
                 .FirstOrDefaultAsync(m => m.Id == memberId, ct);
         }
+
+        public Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
+        {
+            return _dbcontext.Members.AnyAsync(predicate, ct);
+        }
+
+        public Task<int> AddAsync(Member member, CancellationToken ct = default)
+        {
+            _dbcontext.Members.Add(member);
+            return _dbcontext.SaveChangesAsync(ct);
+        }
+
     }
 }

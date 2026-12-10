@@ -1,4 +1,5 @@
 ﻿using GymManagementSystemStores.ViewModels.MemberViewModel;
+using System.Linq.Expressions;
 namespace GymManagementSystemStores.Servies.Contract
 {
     public interface IMemberService
@@ -8,5 +9,9 @@ namespace GymManagementSystemStores.Servies.Contract
         Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default);
         //get all mermber detailsWith plan[active - upcoming]if member exists
         Task<MemberDetailsViewModel?> GetMemberDetailsWithPlan(int id,DateTime now ,CancellationToken ct = default);
+
+        Task<bool>CreateMemnerAsync(CreateMemberViewModel model, CancellationToken ct = default);
+
+
     }
 }

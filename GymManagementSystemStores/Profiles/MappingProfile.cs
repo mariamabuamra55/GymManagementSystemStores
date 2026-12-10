@@ -38,6 +38,16 @@ namespace GymManagementSystemStores.Profiles
                   .ForMember(dest => dest.MembershipStartDate, options => options.MapFrom(src => src.Memberships.Any() ? src.Memberships.First().StartDate.ToShortDateString() : null))
                   .ForMember(dest => dest.MembershipEndDate, options => options.MapFrom(src => src.Memberships.Any() ? src.Memberships.First().EndDate.ToShortDateString() : null))
                   .ForMember(dest => dest.MembershipStatus, options => options.MapFrom(src => src.Memberships.Any() ? src.Memberships.First().Status.ToString() : null));
+
+            CreateMap<CreateMemberViewModel, Member>()
+           .ForMember(dest => dest.PhoneNumber, options => options.MapFrom(src => src.Phone))
+           .ForMember(dest => dest.Address, options => options.MapFrom(src => new Address
+           {
+               buildingNumber = src.BuildingNumber,
+               street = src.Street!,
+               city = src.City!
+           }));
+
         }
     }
 }
