@@ -95,6 +95,36 @@ namespace GymManagementSystemStores.Controllers
 
         #endregion
 
+        #region Delete
+        //[HttpGet]
+        //public async Task<IActionResult> Delete([FromRoute] int id, CancellationToken ct = default)
+        //{
+        //    var member = await _memberService.GetMemberForUpdateAsync(id, ct);
+        //    if (member is null)
+        //    {
+        //        TempData["ErrorMessage"] = $"Member with ID {id} not found.";
+        //        return RedirectToAction(nameof(Index));
+        //    }
+        //    return View(member);
+        //}
+
+        //[HttpPost, ActionName("Delete")]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct = default)
+        //{
+        //    var result = await _memberService.DeleteMemberAsync(id, ct);
+        //    if (!result)
+        //    {
+        //        TempData["ErrorMessage"] = $"Failed to delete member with ID {id}.";
+        //        return RedirectToAction(nameof(Index));
+        //    }
+
+        //    TempData["SuccessMessage"] = "Member deleted successfully.";
+        //    return RedirectToAction(nameof(Index));
+        //}
+
+        #endregion
+
 
     }
 }
