@@ -91,6 +91,26 @@ namespace GymManagementSystemStores.Servies
 
             return _mapper.Map<UpdateMemberViewModel>(member);
         }
+
+        public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefault(m => m.Id == id, tracking: true, ct);
+            if (member is null)
+                return false;
+
+            if (await _memberRepository.AnyAsync(m => m.Email == model.Email && m.Id != id, ct))
+                return false;
+
+            if(await _memberRepository.AnyAsync(m => m.PhoneNumber == model.Phone && m.Id != id, ct))
+                return false;
+
+            //map overload(src, dest)copy source to destination without creating new instance of destination
+            // _mapper.Map<UpdateMemberViewModel,Member>(model,member);
+            _mapper.Map(model, member);
+            member.UpdatedAt = DateTime.UtcNow;
+            var result = await _memberRepository.UpdateMemberAsync(ct);
+            return result > 0;
+        }
     }
 
         

@@ -51,5 +51,25 @@ namespace GymManagementSystemStores.Repositories
                 : await _dbcontext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct);
         }
 
+        
+
+        public  async Task<int> UpdateMemberAsync(CancellationToken ct = default)
+        {
+            return await SaveAllAsync(ct);
+        }
+
+        public async Task<int> SaveAllAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                 return await _dbcontext.SaveChangesAsync(ct);
+            }
+            catch(DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
+   
     }
 }

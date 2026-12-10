@@ -53,6 +53,21 @@ namespace GymManagementSystemStores.Profiles
             .ForMember(dest => dest.BuildingNumber, options => options.MapFrom(src => src.Address.buildingNumber))
             .ForMember(dest => dest.Street, options => options.MapFrom(src => src.Address.street))
             .ForMember(dest => dest.City, options => options.MapFrom(src => src.Address.city));
+
+            CreateMap<UpdateMemberViewModel, Member>()
+                .ForMember(dest => dest.PhoneNumber, options => options.MapFrom(src => src.Phone))
+                //.ForMember(dest => dest.Address, options => options.MapFrom(src => new Address
+                //{ make new address object and map the properties from the source to the destination
+                //    buildingNumber = src.BuildingNumber,
+                //    street = src.Street!,
+                //    city = src.City!
+                //}));
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address.buildingNumber = src.BuildingNumber;
+                    dest.Address.street = src.Street!;
+                    dest.Address.city = src.City!;
+                });
         }
     }
 }

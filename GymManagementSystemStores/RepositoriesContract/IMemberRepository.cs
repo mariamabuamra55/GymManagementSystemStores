@@ -13,5 +13,7 @@ namespace GymManagementSystemStores.RepositoriesContract
         Task<int>AddAsync(Member member, CancellationToken ct = default);
         
         Task<Member?>FirstOrDefault(Expression<Func<Member, bool>> predicate= default!,bool tracking = false, CancellationToken ct= default!);
+
+        Task<int> UpdateMemberAsync( CancellationToken ct = default);
     }
 }
