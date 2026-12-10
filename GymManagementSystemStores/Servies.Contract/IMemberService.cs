@@ -12,6 +12,9 @@ namespace GymManagementSystemStores.Servies.Contract
 
         Task<bool>CreateMemnerAsync(CreateMemberViewModel model, CancellationToken ct = default);
 
+        Task<UpdateMemberViewModel?> GetMemberForUpdateAsync(int id, CancellationToken ct = default);
+
+
 
     }
 }

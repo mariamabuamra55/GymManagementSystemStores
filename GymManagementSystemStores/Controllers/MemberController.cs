@@ -13,25 +13,28 @@ namespace GymManagementSystemStores.Controllers
         {
             _memberService = memberService;
         }
+        #region Index and Details
         [HttpGet]
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
             var members = await _memberService.GetAllMembersAsync(ct);
-            return View(members);   
+            return View(members);
         }
         [HttpGet]
-        public async Task<IActionResult> Details([FromRoute] int id, DateTime now,CancellationToken ct = default)
+        public async Task<IActionResult> Details([FromRoute] int id, DateTime now, CancellationToken ct = default)
         {
-            var memberDetailsToReturn = await _memberService.GetMemberDetailsWithPlan(id,now ,ct);
+            var memberDetailsToReturn = await _memberService.GetMemberDetailsWithPlan(id, now, ct);
             if (memberDetailsToReturn is null)
             {
                 TempData["ErrorMessage"] = $"Member with ID {id} not found.";
-                return RedirectToAction(nameof(Index)   );
+                return RedirectToAction(nameof(Index));
             }
 
             return View(memberDetailsToReturn);
-        }
+        } 
+        #endregion
 
+        #region Create
         [HttpGet]
         public IActionResult Create()
         {
@@ -42,18 +45,35 @@ namespace GymManagementSystemStores.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateMemberViewModel model, CancellationToken ct = default)
         {
-           if(!ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
                 return View(model);
             }
             var result = await _memberService.CreateMemnerAsync(model, ct);
             if (!result)
             {
-               ModelState.AddModelError(string.Empty, "Failed to create member. Please try again.");
+                ModelState.AddModelError(string.Empty, "Failed to create member. Please try again.");
                 return View(model);
             }
             TempData["SuccessMessage"] = "Member created successfully.";
             return RedirectToAction(nameof(Index));
         }
+        #endregion
+
+        #region Edit
+        [HttpGet]
+        public async Task<IActionResult> Edit([FromRoute] int id, CancellationToken ct = default)
+        {
+           var member = await _memberService.GetMemberForUpdateAsync(id, ct);
+            if (member is null)
+            {
+                TempData["ErrorMessage"] = $"Member with ID {id} not found.";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
+        #endregion
+
+
     }
 }

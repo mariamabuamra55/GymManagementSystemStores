@@ -1,4 +1,5 @@
-﻿using GymManagementSystemStores.DbContexts;
+﻿
+using GymManagementSystemStores.DbContexts;
 using GymManagementSystemStores.Entities;
 using GymManagementSystemStores.RepositoriesContract;
 using Microsoft.EntityFrameworkCore;
@@ -41,6 +42,13 @@ namespace GymManagementSystemStores.Repositories
         {
             _dbcontext.Members.Add(member);
             return _dbcontext.SaveChangesAsync(ct);
+        }
+
+        public async Task<Member?> FirstOrDefault(Expression<Func<Member, bool>> predicate = default!, bool tracking = false, CancellationToken ct = default)
+        {
+            return tracking
+                ? await _dbcontext.Members.FirstOrDefaultAsync(predicate, ct)
+                : await _dbcontext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct);
         }
 
     }

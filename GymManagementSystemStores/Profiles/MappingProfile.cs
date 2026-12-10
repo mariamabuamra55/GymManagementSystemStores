@@ -40,14 +40,19 @@ namespace GymManagementSystemStores.Profiles
                   .ForMember(dest => dest.MembershipStatus, options => options.MapFrom(src => src.Memberships.Any() ? src.Memberships.First().Status.ToString() : null));
 
             CreateMap<CreateMemberViewModel, Member>()
-           .ForMember(dest => dest.PhoneNumber, options => options.MapFrom(src => src.Phone))
-           .ForMember(dest => dest.Address, options => options.MapFrom(src => new Address
-           {
-               buildingNumber = src.BuildingNumber,
-               street = src.Street!,
-               city = src.City!
-           }));
+                 .ForMember(dest => dest.PhoneNumber, options => options.MapFrom(src => src.Phone))
+                 .ForMember(dest => dest.Address, options => options.MapFrom(src => new Address
+                 {
+                   buildingNumber = src.BuildingNumber,
+                   street = src.Street!,
+                   city = src.City!
+                 }));
 
+            CreateMap<Member, UpdateMemberViewModel>()
+            .ForMember(dest => dest.Phone, options => options.MapFrom(src => src.PhoneNumber))
+            .ForMember(dest => dest.BuildingNumber, options => options.MapFrom(src => src.Address.buildingNumber))
+            .ForMember(dest => dest.Street, options => options.MapFrom(src => src.Address.street))
+            .ForMember(dest => dest.City, options => options.MapFrom(src => src.Address.city));
         }
     }
 }
